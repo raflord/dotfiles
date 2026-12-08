@@ -20,13 +20,10 @@ return {
 				-- Buffer local mappings
 				-- Check `:help vim.lsp.*` for documentation on any of the below functions
 				local opts = { buffer = ev.buf, silent = true }
-				local picker = require("snacks.picker")
 
 				-- keymaps
 				opts.desc = "Show LSP references"
-				vim.keymap.set("n", "gR", function() -- show definition, references
-					picker.lsp_references()
-				end, opts)
+				vim.keymap.set("n", "gR", vim.lsp.buf.references, opts) -- show definition, references
 
 				opts.desc = "Go to declaration"
 				vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts) -- go to declaration
@@ -47,10 +44,7 @@ return {
 				vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts) -- smart rename
 
 				opts.desc = "Show buffer diagnostics"
-				vim.keymap.set("n", "<leader>D", picker.diagnostics_buffer, opts)
-
-				opts.desc = "open buffer diagnostics in loclist"
-				vim.keymap.set("n", "<leader>bd", vim.diagnostic.setloclist, opts)
+				vim.keymap.set("n", "<leader>D", vim.diagnostic.setloclist, opts)
 
 				opts.desc = "Show line diagnostics"
 				vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, opts) -- show diagnostics for line
@@ -113,6 +107,7 @@ return {
 				gopls = {
 					analyses = {
 						unusedparams = true,
+						ST1000 = false,
 					},
 					completeUnimported = true,
 					staticcheck = true,

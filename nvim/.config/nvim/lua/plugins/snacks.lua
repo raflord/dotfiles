@@ -26,12 +26,6 @@ return {
 							action = ":lua Snacks.dashboard.pick('live_grep')",
 						},
 						{
-							icon = " ",
-							key = "r",
-							desc = "Recent Files",
-							action = ":lua Snacks.dashboard.pick('oldfiles')",
-						},
-						{
 							icon = " ",
 							key = "c",
 							desc = "Config",
@@ -91,42 +85,5 @@ return {
 		keymap("-", function()
 			Snacks.explorer.reveal()
 		end, "Open File Explorer")
-
-		-- Grep Open Buffers
-		keymap("<leader>sb", function()
-			Snacks.picker.grep_buffers()
-		end, "Grep Open Buffers")
-
-		-- Grep
-		keymap("<leader>sg", function()
-			Snacks.picker.grep()
-		end, "Grep")
-
-		-- Find Config File
-		keymap("<leader>sn", function()
-			Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
-		end, "Find Config File")
-
-		-- Find Files
-		keymap("<leader>sf", function()
-			Snacks.picker.files({
-				finder = "files",
-				format = "file",
-				show_empty = true,
-				hidden = true,
-				supports_live = true,
-				exclude = { "*.xlsx", "*.txt" },
-			})
-		end, "Find Files")
-
-		-- Smart Find Files
-		keymap("<leader>ss", function()
-			Snacks.picker.smart()
-		end, "Smart Find Files")
-
-		-- Find Buffers
-		keymap("<leader><leader>", function()
-			Snacks.picker.buffers()
-		end, "Find Buffers")
 	end,
 }

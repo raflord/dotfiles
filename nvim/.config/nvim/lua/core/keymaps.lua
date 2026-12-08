@@ -50,16 +50,25 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "qf",
 	callback = function(ev)
-		vim.keymap.set("n", "q", "<cmd>close<CR>", {
+		local is_loclist = vim.fn.win_gettype() == "loclist"
+		local close_cmd = is_loclist and "lclose" or "cclose"
+
+		vim.keymap.set("n", "q", "<cmd>" .. close_cmd .. "<CR>", {
 			buffer = ev.buf,
 			silent = true,
 			desc = "Close quickfix/location list",
 		})
 
-		vim.keymap.set("n", "<Esc>", "<cmd>close<CR>", {
+		vim.keymap.set("n", "<Esc>", "<cmd>" .. close_cmd .. "<CR>", {
 			buffer = ev.buf,
 			silent = true,
 			desc = "Close quickfix/location list",
+		})
+
+		vim.keymap.set("n", "<CR>", "<CR><cmd>" .. close_cmd .. "<CR>", {
+			buffer = ev.buf,
+			silent = true,
+			desc = "Open entry and close quickfix/location list",
 		})
 	end,
 })
