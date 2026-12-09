@@ -28,6 +28,7 @@ truncation_length = 1
 read_only = " 󰌾"
 
 [dotnet]
+format = "via [$symbol($version )($tfm )]($style)"
 symbol = " "
 
 [git_branch]
