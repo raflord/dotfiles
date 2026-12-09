@@ -1,6 +1,6 @@
 require("vim._core.ui2").enable({
 	enable = true,
-	msg = {
+	mesagesopt = {
 		-- Display regular messages in the command-line area.
 		targets = "cmd",
 		-- Maximum expanded message height.
