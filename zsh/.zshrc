@@ -28,11 +28,6 @@ alias venv="source .venv/bin/activate"
 
 alias keyboard="sudo chown $USER:$USER /dev/hidraw2"
 
-
-# Shell
-printf '\e[6 q' # Set beam cursor
-
-
 # Tools
 eval "$(zoxide init zsh)"
 
@@ -58,3 +53,5 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 . "$HOME/.local/share/../bin/env"
+
+. "$HOME/.config/laravel-cli/env.sh"
