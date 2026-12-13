@@ -3,6 +3,7 @@ return {
 	priority = 1000,
 	lazy = false,
 	config = function()
+		local fff = require("fff")
 		require("snacks").setup({
 			bigfile = { enabled = true },
 			indent = { enabled = true },
@@ -17,19 +18,25 @@ return {
 							icon = " ",
 							key = "f",
 							desc = "Find File",
-							action = ":lua Snacks.dashboard.pick('files')",
+							action = function()
+								fff.find_files()
+							end,
 						},
 						{
 							icon = " ",
 							key = "g",
 							desc = "Find Text",
-							action = ":lua Snacks.dashboard.pick('live_grep')",
+							action = function()
+								fff.live_grep()
+							end,
 						},
 						{
 							icon = " ",
 							key = "c",
 							desc = "Config",
-							action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
+							action = function()
+								fff.find_files_in_dir(vim.fn.stdpath("config"))
+							end,
 						},
 						{
 							icon = "󰒲 ",
