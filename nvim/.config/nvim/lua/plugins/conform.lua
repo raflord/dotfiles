@@ -22,8 +22,11 @@ return {
 				zig = { "zigfmt" },
 			},
 			format_on_save = {
-				-- These options will be passed to conform.format()
 				timeout_ms = 500,
+				lsp_format = "fallback",
+			},
+			default_format_opts = {
+				timeout_ms = 3000,
 				lsp_format = "fallback",
 			},
 		})

@@ -32,8 +32,10 @@ vim.keymap.set("n", "<leader>Y", [["+Y]], opts)
 -- Leader d delete wont remember as yanked/clipboard when delete pasting
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 
--- Format without prettier using the built in
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, { desc = "Format file" })
+-- Format using conform
+vim.keymap.set({ "n", "v" }, "<leader>f", function()
+	require("conform").format({ async = true })
+end, { desc = "Format buffer" })
 
 -- Restart neovim
 vim.keymap.set("n", "<leader>rr", "<cmd>restart<cr>", { desc = "Restart Neovim (:restart)" })
