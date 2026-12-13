@@ -1,16 +1,33 @@
 return {
 	{
 		"webhooked/kanso.nvim",
-		lazy = false,
+		lazy = true,
 		priority = 1000,
 		config = function()
 			require("kanso").setup({
-				compile = true,
 				background = { dark = "zen", light = "pearl" },
 				foreground = "saturated",
-				transparent = true,
 			})
-			vim.cmd.colorscheme("kanso")
+			-- vim.cmd.colorscheme("kanso")
+		end,
+	},
+	{
+		"slugbyte/lackluster.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			local lackluster = require("lackluster")
+			local color = lackluster.color
+			lackluster.setup({
+				disable_plugin = {
+					rainbow_delimiter = true,
+				},
+				tweak_background = {
+					menu = color.gray1,
+					popup = color.gray1,
+				},
+			})
+			vim.cmd.colorscheme("lackluster-night")
 		end,
 	},
 }
