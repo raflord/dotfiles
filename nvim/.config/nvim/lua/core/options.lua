@@ -43,6 +43,13 @@ vim.opt.hlsearch = true
 vim.opt.mouse = "a"
 vim.g.editorconfig = true
 
+vim.opt.list = true
+vim.opt.listchars = {
+	space = "·",
+	tab = "» ",
+	trail = "•",
+}
+
 vim.filetype.add({
 	pattern = {
 		["[jt]sconfig.*.json"] = "jsonc",

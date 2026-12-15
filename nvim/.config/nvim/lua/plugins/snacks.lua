@@ -6,7 +6,7 @@ return {
 		local fff = require("fff")
 		require("snacks").setup({
 			bigfile = { enabled = true },
-			indent = { enabled = true },
+			indent = { enabled = false },
 			quickfile = { enabled = true },
 			scope = { enabled = true },
 			image = { enabled = false },
