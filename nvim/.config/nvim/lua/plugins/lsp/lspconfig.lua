@@ -125,7 +125,7 @@ return {
 			"shfmt",
 			"superhtml",
 			"tailwindcss",
-			"taplo",
+			"tombi",
 			"templ",
 			"tsc",
 			"ty",

@@ -41,7 +41,7 @@ return {
 				"templ",
 				"tsc",
 				"ty",
-				"taplo",
+				"tombi",
 				"yamlls",
 				"zls",
 			},

@@ -14,7 +14,7 @@ return {
 				jsonc = { "biome-check" },
 				lua = { "stylua" },
 				python = { "ruff_organize_imports", "ruff_fix", "ruff_format" },
-				toml = { "taplo" },
+				toml = { "tombi" },
 				typescript = { "biome-check" },
 				typescriptreact = { "biome-check" },
 				xml = { "xmlformatter" },
