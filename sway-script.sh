@@ -19,6 +19,7 @@ PACMAN_PACKAGES=(
     gnome-calculator
     gnome-disk-utility
     go
+    jq
     make
     neovim
     nodejs
