@@ -20,11 +20,11 @@ output HDMI-A-1 mode 1920x1080@60Hz pos 2560 0 scale 1
 
 # Desktop utilities
 workspace number 1
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec waybar
 exec swaync
 exec swayidle -w -C ~/.config/swayidle/config
 exec swaybg -i ~/.config/backgrounds/dark-desert.jpg -m fill
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 
 # Environment variables
 set $XCURSOR_SIZE 24
@@ -89,8 +89,8 @@ bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+m exec sh -c 'swaynag -t warning -m "Exit Sway?" -B "Exit" "swaymsg exit"'
 
 # Screenshots
-bindsym Print exec grim -g "$(slurp)" ~/Screenshots/$(date +'%Y%m%d-%H%M%S').png
-bindsym Mod4+Shift+s exec grim -g "$(slurp)" ~/Screenshots/$(date +'%Y%m%d-%H%M%S').png
+bindsym Print exec ~/.config/sway/screenshot.sh full
+bindsym Mod4+Shift+s exec ~/.config/sway/screenshot.sh region
 
 # Focus using Alt + hjkl
 bindsym $mod+h focus left
@@ -163,4 +163,4 @@ workspace number 10 output HDMI-A-1
 # ============================================================
 
 # Calculator floating window
-for_window [class="org.gnome.Calculator" title="Calculator"] floating enable
+for_window [app_id="org.gnome.Calculator"] floating enable
