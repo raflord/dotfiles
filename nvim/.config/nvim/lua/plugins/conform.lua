@@ -5,6 +5,7 @@ return {
 		require("conform").setup({
 			formatters_by_ft = {
 				bash = { "shfmt" },
+				c = { "clang-format" },
 				css = { "biome-check" },
 				go = { "gofumpt", "goimports" },
 				html = { "superhtml" },
@@ -21,12 +22,12 @@ return {
 				yaml = { "yamlfmt" },
 				zig = { "zigfmt" },
 			},
-			format_on_save = {
-				timeout_ms = 500,
-				lsp_format = "fallback",
-			},
+			-- format_on_save = {
+			-- 	timeout_ms = 500,
+			-- 	lsp_format = "fallback",
+			-- },
 			default_format_opts = {
-				timeout_ms = 3000,
+				timeout_ms = 500,
 				lsp_format = "fallback",
 			},
 		})

@@ -116,17 +116,26 @@ return {
 			},
 		})
 
+		vim.lsp.config("roslyn", {
+			settings = {
+				["csharp|formatting"] = {
+					dotnet_organize_imports_on_format = true,
+				},
+			},
+		})
+
 		vim.lsp.enable({
 			"bashls",
 			"biome",
+			"clangd",
 			"gopls",
 			"lua_ls",
 			"ruff",
 			"shfmt",
 			"superhtml",
 			"tailwindcss",
-			"tombi",
 			"templ",
+			"tombi",
 			"tsc",
 			"ty",
 			"yamlls",
